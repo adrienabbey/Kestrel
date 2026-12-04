@@ -11,7 +11,7 @@ documentation.
 
 M0 — Project foundation and architecture validation
 
-See milestones/m0.md.
+See [the M0 milestone specification](milestones/m0.md).
 
 ## Existing Implementation
 
@@ -58,37 +58,63 @@ These directions require appropriate validation and decision records.
 
 Existing technologies are not exempt from reconsideration.
 
-## Current Work
+## Completed Work
 
 M0.1 — Development governance.
 
-Initial governance, workflow routing, research guidance, idea capture, milestone planning,
-repository-backed working memory, and session initialization and handoff procedures have been
-established.
+Initial development governance and methodology have been established, including:
 
-Development workflows prioritize repository-owned project knowledge and portability across Git
-hosting platforms.
+- Repository-level agent instructions and human authority boundaries.
+- Modular workflow routing and conventions.
+- Repository-backed project working memory.
+- Research guidance and structured idea capture.
+- Milestone planning procedures.
+- Session initialization and handoff procedures.
+- Human-review briefing requirements preceding significant implementation artifacts.
 
 The session initialization workflow has been successfully exercised in a new LLM conversation using
-the development branch. Repository context, milestone progress, unresolved decisions, and the
-recommended next action were successfully reconstructed.
+the development branch.
 
-Further methodology validation should occur through substantive development, session handoff, and
-subsequent resumption.
+The workflow maintenance procedure has been exercised by evaluating human-review briefing
+requirements and their placement in repository-wide governance.
+
+An initial session handoff has been prepared using the session closure procedure.
+
+The initial methodology is considered sufficient to support substantive development. Further
+workflow improvements should be driven by practical experience and demonstrated needs.
+
+## Current Work
+
+M0.2 — Product vision and requirements.
+
+M0.2 is the next development focus. Product vision and requirements documentation have not yet been
+prepared.
+
+The recommended documentation structure consists of:
+
+- docs/vision.md — Expanded product vision and guiding principles.
+- docs/requirements.md — Functional and nonfunctional requirements, preferences, constraints, and
+  non-goals.
+- docs/roadmap.md — Prioritized development direction.
+- README.md — Public-facing project introduction and documentation entry point.
+
+Preserve existing prototype capabilities, security boundaries, and relevant deferred ideas while
+formalizing the expanded product direction.
 
 ## Recommended Next Action
 
-Proceed toward M0.2 by formalizing the expanded project vision, confirmed requirements, preferences,
-and non-goals.
+Resume development using the session initialization workflow.
 
-Reconcile the existing roadmap with the expanded application direction while preserving completed
-prototype work and previously captured ideas.
+Confirm that the repository-backed handoff provides sufficient context to begin M0.2 without
+requiring reconstruction of previous development conversations.
 
-Update the README to reflect the expanded project direction and provide an entry point into the
-repository's development methodology.
+Begin collaborative development of the expanded product vision, followed by the requirements
+documentation.
 
-Continue evaluating the development methodology through practical use rather than speculative
-workflow expansion.
+Reconcile the roadmap and README after the project owner has reviewed the vision and requirements.
+
+Avoid introducing additional development workflows, infrastructure, or significant technology
+commitments unless justified by the current milestone.
 
 ## Open Decisions
 
@@ -98,6 +124,9 @@ workflow expansion.
 - Automation engine and planner migration approach.
 - Production VM topology and recovery arrangements.
 
+These decisions remain provisional or unresolved. Resolve them during the appropriate subsequent
+development increments rather than prematurely committing to implementation choices.
+
 ## Future Considerations
 
 See [the project backlog](backlog.md) for captured ideas, deferred capabilities, infrastructure
@@ -106,10 +135,25 @@ opportunities, and development methodology improvements.
 Review relevant entries during milestone planning and project reconciliation rather than loading the
 entire backlog into every development session.
 
+Continue evaluating the development methodology through practical use. The M0 milestone review
+provides an explicit checkpoint for broader workflow evaluation.
+
 ## Verification
+
+Repository documentation and committed development workflows have been reviewed.
+
+Initial session reconstruction and workflow maintenance have been successfully exercised. A session
+handoff has been prepared, but subsequent resumption from that handoff remains to be evaluated.
+
+Complete independence from account-level conversational memory has not been conclusively verified.
+
+The development methodology has not yet been extensively exercised on application implementation.
 
 The expanded application has not yet been implemented.
 
 No new production services or migrations have been performed as part of M0.
+
+The local working tree and current production deployment have not been independently inspected
+during the development governance review.
 
 Update this section as work is implemented and verified.
