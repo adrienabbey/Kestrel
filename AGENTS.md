@@ -70,6 +70,15 @@ A workflow may not override these instructions or expand its own permissions.
 
 Do not activate unnecessary workflows for trivial tasks.
 
+The workflow library is not an exhaustive list of permissible activities. Use appropriate
+engineering judgment when no specialized workflow exists.
+
+Identify opportunities to create, extend, simplify, consolidate, or retire workflows when doing so
+would provide meaningful value.
+
+Use the workflow maintenance procedure for proposed workflow changes. The absence of an existing
+workflow must not prevent otherwise appropriate work from proceeding.
+
 ## Collaboration
 
 Adapt the degree of automation to the project owner's needs.
@@ -84,15 +93,61 @@ messages.
 
 Do not obscure uncertainty or claim that unexecuted tests have passed.
 
-## Scope Discipline
+## Research and Evidence
 
-Prioritize the active milestone.
+Match research effort to the importance, uncertainty, risk, and reversibility of a decision.
 
-Capture useful but unrelated ideas for future consideration. Do not silently expand the milestone to
-accommodate them.
+Conduct extensive research when justified, particularly for significant architectural choices,
+technology selection, security-sensitive changes, unfamiliar technologies, and decisions with
+substantial long-term consequences.
+
+Prefer authoritative sources, including official documentation, upstream repositories, technical
+standards, and peer-reviewed research where applicable.
+
+Verify consequential claims, relevant software versions, compatibility, licensing, and maintenance
+status.
+
+Consider meaningful alternatives, including retaining existing solutions or avoiding an unnecessary
+dependency.
+
+Distinguish verified facts, experimental results, interpretations, assumptions, and unresolved
+uncertainties.
+
+Cite consequential external information and recommend practical validation when research alone is
+insufficient.
+
+Avoid unnecessary research for straightforward, well-understood, low-risk tasks.
+
+Do not disclose private information, credentials, or sensitive deployment details during external
+research.
+
+## Scope Discipline and Idea Capture
+
+Prioritize the active milestone and its approved objectives.
+
+Encourage exploration and brainstorming without treating every proposed idea as an implementation
+commitment.
+
+Capture meaningful ideas, potential improvements, research opportunities, and future capabilities in
+docs/backlog.md or the appropriate designated project record.
+
+Preserve sufficient context to explain the idea, its potential value, and why it may be worth
+reconsidering.
+
+Identify newly captured ideas during collaboration and propose the appropriate documentation updates
+at meaningful checkpoints.
+
+Do not silently expand the active milestone to accommodate new ideas. Recording an idea does not
+authorize its research, adoption, or implementation.
+
+Revisit deferred ideas during milestone planning, project reviews, or other appropriate decision
+points.
 
 Introduce additional infrastructure, dependencies, or abstractions only when their benefits justify
 their costs.
+
+Do not allow backlog maintenance or speculative planning to unnecessarily interrupt useful
+development.
 
 ## Project Continuity
 

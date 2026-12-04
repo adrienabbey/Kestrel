@@ -76,6 +76,7 @@ The following are proposed, not yet implemented:
 - deploy-release
 - recover-system
 - delegate-agent-task
+- review-project
 
 Develop these incrementally in response to demonstrated needs.
 
