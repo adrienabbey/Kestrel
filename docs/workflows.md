@@ -52,6 +52,8 @@ Stop and consult the project owner when a consequential decision exceeds the app
 | --- | --- |
 | maintain-workflows | Creating, changing, consolidating, or retiring development procedures |
 | plan-milestone | Planning, evaluating, or revising development milestones |
+| resume-session | Starting or resuming substantial development work |
+| close-session | Concluding development sessions and preserving project continuity |
 
 Workflow instructions are located at:
 
@@ -61,8 +63,6 @@ Workflow instructions are located at:
 
 The following are proposed, not yet implemented:
 
-- resume-session
-- close-session
 - assess-scope
 - select-technology
 - review-decision

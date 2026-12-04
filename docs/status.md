@@ -62,23 +62,27 @@ Existing technologies are not exempt from reconsideration.
 
 M0.1 — Development governance.
 
-The initial governance, workflow routing, milestone specification, and working-memory documents have
-been established.
+Initial governance, workflow routing, research guidance, idea capture, milestone planning, and
+repository-backed working memory have been established.
 
-Research guidance, structured idea capture, and an initial backlog have also been introduced.
+Development workflows prioritize repository-owned project knowledge and portability across Git
+hosting platforms.
 
-Development is focused on establishing a small, reusable workflow library and validating its
-usefulness through actual project work.
+Session initialization and handoff procedures are being introduced to support reliable continuation
+between development sessions.
 
 ## Recommended Next Action
 
-Establish and exercise session initialization and handoff workflows to support reliable continuation
-between development sessions.
+Review the committed session initialization and handoff workflows.
 
-Then formalize the project vision and confirmed requirements before revising the existing
-architectural documentation.
+Exercise the session initialization workflow in a fresh LLM conversation using the current
+development branch.
 
-Use the milestone planning workflow when defining or revising subsequent development milestones.
+Identify meaningful deficiencies in context reconstruction, human involvement, workflow routing, and
+next-step guidance.
+
+Refine the procedures where justified, then proceed toward M0.2 by formalizing the project vision
+and requirements.
 
 ## Open Decisions
 

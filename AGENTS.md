@@ -57,6 +57,15 @@ state rather than assuming documentation accurately describes implementation.
 
 Report missing or contradictory information.
 
+Prefer repository-owned documentation, standard Git operations, and portable development procedures.
+
+Keep essential project knowledge and development workflows usable from an ordinary repository
+checkout without requiring access to a particular Git hosting platform.
+
+Platform-specific issues, milestones, project boards, and integrations are optional supporting
+tools. Introduce them only when their demonstrated benefits justify the dependency and maintenance
+overhead.
+
 ## Workflow Routing
 
 Use docs/workflows.md to identify relevant procedures.

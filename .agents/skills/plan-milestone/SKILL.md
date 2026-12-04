@@ -131,8 +131,13 @@ Identify:
 
 Avoid excessive task decomposition.
 
-Use milestone checklists for straightforward work. Recommend separate forge issues when work
-requires independent tracking, substantial discussion, or coordination across multiple sessions.
+Prefer repository-backed milestone checklists and work-item documentation.
+
+Introduce separate repository-owned work-item records when individual tasks require substantial
+detail, independent tracking, or coordination across multiple sessions.
+
+Forge issues and project boards may supplement these records when they provide meaningful benefits,
+but should not become mandatory dependencies or duplicate authoritative information.
 
 Do not create or modify remote issues, projects, or milestones without authorization.
 
