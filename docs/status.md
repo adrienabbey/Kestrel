@@ -60,15 +60,25 @@ Existing technologies are not exempt from reconsideration.
 
 ## Current Work
 
-Establish the initial development governance, workflow system, milestone specification, and working
-memory.
+M0.1 — Development governance.
+
+The initial governance, workflow routing, milestone specification, and working-memory documents have
+been established.
+
+Research guidance, structured idea capture, and an initial backlog have also been introduced.
+
+Development is focused on establishing a small, reusable workflow library and validating its
+usefulness through actual project work.
 
 ## Recommended Next Action
 
-Review and commit the initial M0 foundation documents.
+Establish and exercise session initialization and handoff workflows to support reliable continuation
+between development sessions.
 
 Then formalize the project vision and confirmed requirements before revising the existing
 architectural documentation.
+
+Use the milestone planning workflow when defining or revising subsequent development milestones.
 
 ## Open Decisions
 
@@ -80,16 +90,11 @@ architectural documentation.
 
 ## Future Considerations
 
-Capture the following in the structured project backlog:
+See [the project backlog](backlog.md) for captured ideas, deferred capabilities, infrastructure
+opportunities, and development methodology improvements.
 
-- Android PWA and native widgets.
-- Private notifications and voice assistance.
-- Google Tasks replacement.
-- Personal document retrieval and organization.
-- Controlled actions and personal agents.
-- Self-hosted Git and CI/CD.
-- Isolated coding agents.
-- Off-site backups and automated snapshots.
+Review relevant entries during milestone planning and project reconciliation rather than loading the
+entire backlog into every development session.
 
 ## Verification
 

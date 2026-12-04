@@ -51,6 +51,7 @@ Stop and consult the project owner when a consequential decision exceeds the app
 | Workflow | Activate when |
 | --- | --- |
 | maintain-workflows | Creating, changing, consolidating, or retiring development procedures |
+| plan-milestone | Planning, evaluating, or revising development milestones |
 
 Workflow instructions are located at:
 
@@ -62,7 +63,6 @@ The following are proposed, not yet implemented:
 
 - resume-session
 - close-session
-- plan-milestone
 - assess-scope
 - select-technology
 - review-decision
