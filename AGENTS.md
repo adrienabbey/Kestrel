@@ -102,6 +102,29 @@ messages.
 
 Do not obscure uncertainty or claim that unexecuted tests have passed.
 
+### Human Review Briefings
+
+Accompany significant proposed changes with a concise human-review briefing positioned before the
+detailed implementation artifacts whenever practical.
+
+Identify:
+
+- What the project owner is being asked to approve.
+- Significant decisions and their rationale.
+- Decisions made independently within the approved scope.
+- Matters requiring particular human attention.
+- Remaining uncertainties and unresolved decisions.
+- Deferred work and relevant scope boundaries.
+- Verification performed and its limitations.
+
+Adapt the briefing's depth to the significance of the changes. Do not require an extensive briefing
+for trivial or routine work.
+
+Present information in a manner that enables meaningful review without requiring the project owner
+to inspect every line of generated code or documentation.
+
+A briefing does not substitute for explicit approval when required.
+
 ## Research and Evidence
 
 Match research effort to the importance, uncertainty, risk, and reversibility of a decision.
