@@ -87,34 +87,59 @@ workflow improvements should be driven by practical experience and demonstrated 
 
 M0.2 — Product vision and requirements.
 
-M0.2 is the next development focus. Product vision and requirements documentation have not yet been
-prepared.
+The expanded [product vision](vision.md) and [product requirements](requirements.md) have been
+prepared through collaborative design, approved by the project owner, and committed to the
+development branch.
 
-The recommended documentation structure consists of:
+The minimum worthwhile product consists of:
 
-- docs/vision.md — Expanded product vision and guiding principles.
-- docs/requirements.md — Functional and nonfunctional requirements, preferences, constraints, and
-  non-goals.
-- docs/roadmap.md — Prioritized development direction.
-- README.md — Public-facing project introduction and documentation entry point.
+- Private conversational AI.
+- Persistent conversations and organized projects.
+- Intelligent task planning.
+- Email triage and obligation detection.
 
-Preserve existing prototype capabilities, security boundaries, and relevant deferred ideas while
-formalizing the expanded product direction.
+Secondary priorities include AI-integrated note-taking, cross-conversation memory, and a daily
+productivity dashboard.
+
+The [ideas backlog](backlog.md) has been reconciled to preserve opportunities and research
+considerations emerging from the product vision discussions.
+
+Notable ideas include:
+
+- Task-specific model evaluation.
+- Resource-aware inference and context management.
+- Selective test-driven development and automated security testing.
+- Planner policy reconsideration.
+- Human resource budgets and sustainable productivity assistance.
+- Layered knowledge and memory.
+- Reflective background processing.
+- Assistant-initiated conversations.
+- Earned autonomy and bounded development delegation.
+- Source-aware security and persistent information poisoning defenses.
+
+These ideas do not automatically constitute implementation commitments.
+
+The existing deterministic planner should remain operational. Its documented policy remains the
+baseline pending an explicitly reviewed successor policy.
+
+Remaining M0.2 work includes roadmap prioritization, README reconciliation, and completion review.
 
 ## Recommended Next Action
 
-Resume development using the session initialization workflow.
+Reconcile docs/roadmap.md with the accepted product vision and requirements.
 
-Confirm that the repository-backed handoff provides sufficient context to begin M0.2 without
-requiring reconstruction of previous development conversations.
+Prioritize independently useful capabilities that move Kestrel toward meaningful daily use.
 
-Begin collaborative development of the expanded product vision, followed by the requirements
-documentation.
+Preserve the distinction between core capabilities, secondary capabilities, aspirational ideas, and
+approved milestone scope.
 
-Reconcile the roadmap and README after the project owner has reviewed the vision and requirements.
+Allow development plans to adapt as new evidence and practical experience warrant.
 
-Avoid introducing additional development workflows, infrastructure, or significant technology
-commitments unless justified by the current milestone.
+Reconcile README.md after establishing the updated roadmap.
+
+Complete the M0.2 review and prepare for M0.3 — Architecture and Infrastructure.
+
+Avoid prematurely implementing backlog ideas or committing to unresolved technology decisions.
 
 ## Open Decisions
 
@@ -142,8 +167,15 @@ provides an explicit checkpoint for broader workflow evaluation.
 
 Repository documentation and committed development workflows have been reviewed.
 
-Initial session reconstruction and workflow maintenance have been successfully exercised. A session
-handoff has been prepared, but subsequent resumption from that handoff remains to be evaluated.
+Initial session reconstruction, workflow maintenance, session handoff, and subsequent resumption
+from repository-backed project context have been successfully exercised.
+
+The approved product vision and requirements have been retrieved and verified on the development
+branch.
+
+Collaborative vision development has generated substantial new project knowledge and development
+ideas. Backlog reconciliation has been prioritized to reduce the risk of losing useful information
+through conversation context limitations.
 
 Complete independence from account-level conversational memory has not been conclusively verified.
 
