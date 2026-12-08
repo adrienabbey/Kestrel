@@ -83,13 +83,17 @@ An initial session handoff has been prepared using the session closure procedure
 The initial methodology is considered sufficient to support substantive development. Further
 workflow improvements should be driven by practical experience and demonstrated needs.
 
-## Current Work
+## Completed Product Definition
 
 M0.2 — Product vision and requirements.
 
-The expanded [product vision](vision.md) and [product requirements](requirements.md) have been
-prepared through collaborative design, approved by the project owner, and committed to the
-development branch.
+The following documentation establishes the accepted product direction:
+
+- [Product vision](vision.md).
+- [Product requirements](requirements.md).
+- [Development roadmap](roadmap.md).
+- [Ideas backlog](backlog.md).
+- [Public-facing README](../README.md).
 
 The minimum worthwhile product consists of:
 
@@ -101,45 +105,54 @@ The minimum worthwhile product consists of:
 Secondary priorities include AI-integrated note-taking, cross-conversation memory, and a daily
 productivity dashboard.
 
-The [ideas backlog](backlog.md) has been reconciled to preserve opportunities and research
-considerations emerging from the product vision discussions.
+The roadmap establishes adaptable development horizons rather than fixed future implementation
+milestones.
 
-Notable ideas include:
-
-- Task-specific model evaluation.
-- Resource-aware inference and context management.
-- Selective test-driven development and automated security testing.
-- Planner policy reconsideration.
-- Human resource budgets and sustainable productivity assistance.
-- Layered knowledge and memory.
-- Reflective background processing.
-- Assistant-initiated conversations.
-- Earned autonomy and bounded development delegation.
-- Source-aware security and persistent information poisoning defenses.
-
-These ideas do not automatically constitute implementation commitments.
+The backlog preserves additional development ideas without establishing implementation commitments.
 
 The existing deterministic planner should remain operational. Its documented policy remains the
 baseline pending an explicitly reviewed successor policy.
 
-Remaining M0.2 work includes roadmap prioritization, README reconciliation, and completion review.
+Google Tasks currently provides a convenient Android-accessible projection. It is not a permanent
+product requirement.
+
+## Current Work
+
+M0.3 — Architecture and infrastructure.
+
+Establish the architectural and infrastructure foundations needed to support the accepted product
+direction.
+
+This increment should reconcile the prototype-era architecture and security documentation with the
+expanded vision and requirements.
+
+Relevant considerations include:
+
+- Existing infrastructure inventory.
+- Application and inference service placement.
+- Authoritative and derived data responsibilities.
+- Information-access and trust boundaries.
+- Restricted processing of externally controlled content.
+- Persistence, recovery, and migration considerations.
+- Coexistence with the existing deterministic planner.
+
+Do not attempt to resolve every long-term architectural question before beginning useful application
+development.
 
 ## Recommended Next Action
 
-Reconcile docs/roadmap.md with the accepted product vision and requirements.
+Begin M0.3 with a collaborative infrastructure inventory.
 
-Prioritize independently useful capabilities that move Kestrel toward meaningful daily use.
+Establish the current capabilities, roles, dependencies, and practical limitations of the available
+deployment environment.
 
-Preserve the distinction between core capabilities, secondary capabilities, aspirational ideas, and
-approved milestone scope.
+Evaluate service placement and trust boundaries before making significant technology commitments.
 
-Allow development plans to adapt as new evidence and practical experience warrant.
+Reconcile architecture and security documentation as appropriate.
 
-Reconcile README.md after establishing the updated roadmap.
+Record unresolved decisions for subsequent technology selection and technical validation.
 
-Complete the M0.2 review and prepare for M0.3 — Architecture and Infrastructure.
-
-Avoid prematurely implementing backlog ideas or committing to unresolved technology decisions.
+Preserve existing working services and avoid unauthorized infrastructure changes.
 
 ## Open Decisions
 
@@ -176,6 +189,14 @@ branch.
 Collaborative vision development has generated substantial new project knowledge and development
 ideas. Backlog reconciliation has been prioritized to reduce the risk of losing useful information
 through conversation context limitations.
+
+The adaptive development roadmap has been retrieved and reviewed on the development branch.
+
+M0.2 documentation has been reconciled through collaborative review. The product vision,
+requirements, roadmap, backlog, and public-facing README establish the baseline for subsequent
+architecture and infrastructure work.
+
+The expanded product capabilities remain unimplemented and have not undergone technical validation.
 
 Complete independence from account-level conversational memory has not been conclusively verified.
 

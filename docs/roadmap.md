@@ -218,6 +218,7 @@ Potential work includes:
 - Appropriate attachment retention and processing controls.
 - Initial long-conversation context management.
 - Improved rendering and progressive disclosure where useful.
+- Import and continuation of existing conversations from external AI assistants.
 
 Introduce these capabilities incrementally.
 
@@ -385,6 +386,18 @@ The following opportunities originate partly from the original task-planning roa
 
 Their value and implementation order should be reconsidered as Kestrel develops its own interfaces
 and integration capabilities.
+
+Google Tasks was originally selected as a convenient Android-accessible task surface because
+available Nextcloud task synchronization options did not adequately meet the project owner's needs.
+
+Its use reflects a practical integration decision rather than a permanent architectural or product
+requirement.
+
+Future alternatives should be evaluated according to mobile accessibility, usability, reliability,
+data ownership, and maintenance burden.
+
+Preserve the existing projection until a suitable replacement demonstrates sufficient practical
+value.
 
 ### Task Capture
 

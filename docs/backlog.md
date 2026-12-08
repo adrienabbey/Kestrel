@@ -165,6 +165,39 @@ information.
 
 Support conversations that do not belong to a specific project.
 
+### Conversation import and migration
+
+Status: Captured
+
+Explore importing existing conversations from external AI assistants, initially prioritizing ChatGPT
+data exports.
+
+The objective is to preserve accumulated conversational knowledge and enable continuity when
+transitioning to Kestrel.
+
+Potential capabilities include:
+
+- Local import of exported conversation archives.
+- Preservation of message roles, timestamps, source identifiers, and conversation structure.
+- Preservation of branches, attachments, and project associations where available.
+- Browsing and continuing imported conversations.
+- Assignment of imported conversations to Kestrel projects and context scopes.
+- Duplicate detection and safe repeated imports.
+- Retrieval over explicitly approved historical conversations.
+- Selective extraction of candidate knowledge, decisions, preferences, and memories.
+
+Investigate actual export formats and limitations before committing to an import implementation.
+
+Prefer one-way migration over continuous synchronization with external AI services.
+
+Treat imported content as potentially sensitive and process it locally.
+
+Imported conversations must not automatically become globally accessible knowledge, authoritative
+instructions, or persistent assistant memory.
+
+Consider import compatibility when designing conversation persistence and organization, without
+making comprehensive migration support a prerequisite for the initial conversational assistant.
+
 ### Intelligent conversation organization
 
 Status: Captured

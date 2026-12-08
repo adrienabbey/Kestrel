@@ -1,45 +1,81 @@
 # Kestrel
 
-**Kestrel** is a self-hosted, local-first personal operations and knowledge assistant.
+**Kestrel** is a self-hosted, local-first, AI-integrated personal productivity, knowledge, and
+operations workspace.
 
-The long-term goal is to provide a privacy-conscious system that can reason across personal tasks,
-calendars, notes, email, and documents while keeping the user in control of consequential actions.
+Its purpose is to help individuals make more effective use of their time, attention, information,
+and capabilities while retaining ownership of their data, software, and workflows.
 
-Kestrel is being built around a simple principle:
+Kestrel is built around a central principle:
 
 > **Understand broadly, act narrowly.**
 
-The current working prototype is a deterministic daily task planner built around Nextcloud Tasks,
-Activepieces, and Google Tasks.
+## Product Vision
 
-## Current status
+Kestrel aims to bring conversational AI, personal knowledge, productivity tools, and controlled
+automation together into a cohesive environment.
 
-Kestrel is **early experimental software**, but the first end-to-end task-planning workflow is
-working.
+Its primary development priorities are:
 
-Today, Kestrel can:
+- **Private conversational AI:** Locally hosted intelligent assistance for reasoning, research,
+  learning, writing, and problem-solving.
+- **Persistent conversations and projects:** Organized conversations, contextual resources, and
+  appropriate information boundaries.
+- **Intelligent task planning:** Assistance with identifying, prioritizing, reconsidering, and
+  accomplishing meaningful work.
+- **Email triage and obligation detection:** Secure processing of approved correspondence to
+  identify important messages, forgotten follow-ups, and potential obligations.
 
-- read approved Nextcloud Tasks collections through CalDAV;
-- keep canonical Nextcloud task content behind a read-only service-account boundary;
-- normalize task metadata such as start date, due date, priority, and age;
-- build a deterministic ranked daily plan;
-- give academic tasks additional deadline visibility;
-- surface overdue and imminent work automatically;
-- periodically surface stale undated backlog items for review;
-- project the daily plan into a Google Tasks list named `Kestrel Today`;
-- preserve task provenance and selection reasoning in projection metadata;
-- reconcile the Google projection idempotently;
-- run the projection workflow hourly.
+Future capabilities may include AI-integrated note-taking, personal knowledge retrieval,
+cross-conversation memory, daily productivity dashboards, reflective background processing, and
+controlled delegated operations.
 
-The current planner **does not use an LLM at runtime**.
+Kestrel should become more useful as it learns, without becoming less understandable, controllable,
+or trustworthy.
 
-Kestrel's development has made substantial use of generative AI; see
-[AI-assisted development](#ai-assisted-development).
+See the [product vision](docs/vision.md) and [development roadmap](docs/roadmap.md) for additional
+context.
 
-Ollama is included in the local stack for future reasoning capabilities, but the working daily
-planner continues to function without model inference.
+## Current Status
 
-## Current architecture
+Kestrel is **early experimental software**.
+
+The existing implementation is a deterministic daily task-planning prototype built around Nextcloud
+Tasks, Activepieces, and Google Tasks.
+
+The expanded conversational assistant and productivity workspace are currently in the foundation and
+architecture validation stage.
+
+### Implemented Prototype
+
+The existing planner provides the following functionality:
+
+- Read approved Nextcloud Tasks collections through CalDAV.
+- Preserve a read-only service-account boundary around canonical Nextcloud task content.
+- Normalize task metadata, including start dates, deadlines, priorities, and age.
+- Generate a deterministic ranked daily plan.
+- Preserve overdue and imminent deadline visibility.
+- Give academic tasks additional lead time and deadline visibility.
+- Periodically surface stale undated tasks for reconsideration.
+- Project the daily plan into a Google Tasks list named `Kestrel Today`.
+- Preserve task provenance and selection reasoning.
+- Reconcile and reorder the derived projection idempotently.
+- Support scheduled hourly execution.
+
+The current planner does not use an LLM at runtime.
+
+Ollama is included in the prototype deployment stack for future local inference capabilities, but is
+not part of the current planning path.
+
+### Not Yet Implemented
+
+The expanded conversational application, organized projects, AI-integrated knowledge and memory,
+email intelligence, model-assisted planning, and controlled authoritative actions are planned
+capabilities rather than existing product features.
+
+See [development status](docs/status.md) for the current development focus.
+
+## Current Prototype Architecture
 
 ```text
                  AUTHORITATIVE
@@ -57,202 +93,96 @@ planner continues to function without model inference.
                  derived projection
 ```
 
-The distinction between authoritative and derived data is intentional.
+Nextcloud Tasks remains the authoritative task store.
 
-```text
-Nextcloud Tasks
-    = canonical task state
+The Google Tasks projection is a rebuildable, mobile-friendly working surface rather than a second
+authoritative task store.
 
-Google "Kestrel Today"
-    = rebuildable daily projection
-```
+Google Tasks was selected for its practical accessibility on Android. It is not intended to be a
+permanent dependency if a suitable alternative becomes available.
 
-Kestrel currently has read access to canonical task content and broader write access only to the
-derived Google projection.
+The canonical executable implementation is
+[`flows/build-kestrel-today.json`](flows/build-kestrel-today.json).
 
-See [`docs/architecture.md`](docs/architecture.md) for the full architecture.
+See [architecture](docs/architecture.md) and [planner policy](docs/planner-policy.md) for additional
+implementation details.
 
-## Project principles
+## Design Principles
 
-- **Local-first:** Prefer local inference and self-hosted services where practical.
-- **Human-controlled:** Recommendations may be broad; consequential side effects should be narrow
-  and explicitly authorized.
-- **Least privilege:** Components receive only the permissions required for their role.
-- **Deterministic where possible:** Use conventional software for synchronization, normalization,
-  reconciliation, and hard policy rules.
-- **Open standards:** Prefer interoperable protocols and portable formats over unnecessary lock-in.
-- **Auditable automation:** Preserve source identity, reasoning, and provenance where practical.
-- **Graceful failure:** Failed models, integrations, or configuration should stop at safe boundaries
-  rather than damaging authoritative data.
+- **Digital sovereignty:** Preserve user ownership of information, infrastructure, and workflows.
+- **Local-first inference:** Process personal information using approved local inference services.
+- **AI-native, but not AI-dependent:** Preserve essential information and conventional functionality
+  when inference is unavailable.
+- **Human agency:** Support informed decisions, constructive collaboration, and meaningful human
+  authority.
+- **Least privilege:** Restrict capabilities to the information, tools, and permissions they need.
+- **Controlled automation:** Use deterministic software for hard policy rules and models for
+  appropriate judgment-oriented work.
+- **Earned autonomy:** Expand operational permissions deliberately based on demonstrated competence
+  and explicit authorization.
+- **Provenance and transparency:** Preserve meaningful links between information, recommendations,
+  decisions, and actions.
+- **Reliability and recoverability:** Favor predictable behavior, safe failures, reproducible
+  deployment, and recoverable information.
+- **Pragmatic extensibility:** Prefer mature FOSS technologies, open standards, and reasonable
+  modularity without introducing unnecessary complexity.
 
-## Daily planner
+Kestrel should optimize useful human outcomes rather than maximize automation or interaction
+frequency.
 
-The current planner uses deterministic rules rather than model judgment.
-
-Examples include:
-
-- future start dates suppress tasks until they become available;
-- overdue work is always included;
-- general tasks receive a short mandatory deadline window;
-- Class tasks receive a larger deadline window;
-- high-priority academic work can receive earlier attention;
-- remaining daily capacity is filled using a deterministic score;
-- old undated tasks can rotate into a backlog-review slot.
-
-A normal day targets approximately six actionable tasks, but mandatory deadline work is never hidden
-merely to satisfy that target.
-
-Detailed policy, scoring, and ranking behavior are documented in:
-
-[`docs/planner-policy.md`](docs/planner-policy.md)
-
-## Repository structure
-
-```text
-Kestrel/
-├── docs/
-│   ├── ai-usage.md
-│   ├── architecture.md
-│   ├── guided-setup-prompt.md
-│   ├── planner-policy.md
-│   ├── roadmap.md
-│   ├── security-model.md
-│   └── setup-reference.md
-├── flows/
-│   └── build-kestrel-today.json
-├── .env.example
-├── compose.yaml
-├── README.md
-├── SECURITY.md
-└── ...
-```
-
-The canonical executable implementation of the current planner is:
-
-[`flows/build-kestrel-today.json`](flows/build-kestrel-today.json)
-
-The flow is intended to be **imported**, not reconstructed manually from documentation.
-
-## Recommended setup
+## Installing the Current Prototype
 
 Kestrel is currently intended for technically competent self-hosters.
 
-The recommended installation path is **LLM-guided setup** rather than a brittle click-by-click
-manual.
+Installation instructions apply to the existing deterministic planner, not the planned expanded
+application.
 
-Start with:
+### Recommended Setup
 
-[`docs/guided-setup-prompt.md`](docs/guided-setup-prompt.md)
+The recommended installation path is an interactive, LLM-guided setup using the repository's
+documented configuration contract.
 
-That prompt instructs a capable LLM to:
+Start with the [guided setup prompt](docs/guided-setup-prompt.md).
 
-- read the repository before giving instructions;
-- guide setup one logical step at a time;
-- preserve Kestrel's security boundaries;
-- avoid requesting secrets in chat;
-- import the tested Activepieces flow rather than rebuilding it;
-- adapt to the actual UI and software versions encountered;
-- validate each stage before continuing;
-- verify second-run reconciliation before enabling the hourly schedule.
+The setup process should:
 
-For the underlying configuration contract, see:
+1. Review the repository and relevant configuration documentation.
+2. Deploy the prototype services.
+3. Import the existing Activepieces flow.
+4. Configure dedicated service credentials and deployment-specific variables.
+5. Validate the flow through manual execution.
+6. Verify repeat-run reconciliation.
+7. Enable scheduled execution after successful validation.
 
-[`docs/setup-reference.md`](docs/setup-reference.md)
+The Activepieces flow is intended to be imported rather than reconstructed manually.
 
-## Tested deployment baseline
+See the [setup reference](docs/setup-reference.md) for detailed configuration requirements.
 
-The current Docker Compose stack includes:
+### Deployment Baseline
 
-- Activepieces app;
-- Activepieces worker;
-- PostgreSQL / pgvector;
-- Redis;
+The existing Docker Compose stack includes:
+
+- Activepieces application and worker services.
+- PostgreSQL with pgvector.
+- Redis.
 - Ollama.
 
-The repository currently pins the versions used by the working prototype.
+The pinned versions represent the previously tested prototype baseline rather than permanent
+technology commitments.
 
-These represent a tested baseline rather than a promise that Kestrel will permanently require those
-exact versions.
+The planner also requires:
 
-The current planner itself depends on Activepieces, Nextcloud, and Google Tasks.
+- Access to approved Nextcloud Tasks collections through a dedicated, read-only account.
+- A Google Tasks connection with a uniquely named `Kestrel Today` list.
 
-Ollama and vector functionality are present for future capabilities but are not yet in the planning
-path.
+A clean installation using only the public repository and guided setup material remains an
+outstanding validation activity.
 
-## Required external services
+### Configuration
 
-The current prototype expects access to:
+Start from [`.env.example`](.env.example) when configuring the local infrastructure.
 
-### Nextcloud
-
-Nextcloud Tasks is the canonical task store.
-
-The recommended model uses:
-
-```text
-Primary user
-    |
-    | read-only shares
-    v
-Dedicated Kestrel Nextcloud account
-```
-
-The Kestrel account should receive access only to the task collections needed by the planner.
-
-### Google Tasks
-
-Create exactly one Google Tasks list named:
-
-```text
-Kestrel Today
-```
-
-Kestrel dynamically resolves that list rather than storing a user-specific Google list ID.
-
-The list is a derived working surface and should not contain irreplaceable canonical data.
-
-## Security model
-
-Kestrel's security boundaries are part of the architecture, not an afterthought.
-
-The current prototype intentionally does **not** possess task-content write authority over canonical
-Nextcloud task collections.
-
-Google projection writes are permitted because `Kestrel Today` is rebuildable derived state.
-
-Future authoritative writes should be introduced only through narrow, deterministic policy controls
-with explicit approval where appropriate.
-
-Important principles include:
-
-- service-side least privilege;
-- no secrets in Git;
-- dedicated application credentials;
-- untrusted treatment of retrieved content;
-- LLM output as proposal rather than authority;
-- deterministic policy outside the model.
-
-See:
-
-[`docs/security-model.md`](docs/security-model.md)
-
-For vulnerability reporting and deployment cautions, see:
-
-[`SECURITY.md`](SECURITY.md)
-
-## Configuration
-
-The repository `.env` configures the local infrastructure.
-
-Start from:
-
-```text
-.env.example
-```
-
-Do not commit the resulting `.env`.
-
-The imported Activepieces flow separately requires six **Activepieces project variables**:
+The Activepieces flow separately requires the following project variables:
 
 ```text
 NEXTCLOUD_BASE_URL
@@ -263,98 +193,92 @@ NEXTCLOUD_CLASSES_COLLECTION
 KESTREL_TIMEZONE
 ```
 
-These are not repository environment variables.
+These are Activepieces project variables, not repository environment variables.
 
-See [`docs/setup-reference.md`](docs/setup-reference.md) before configuring them.
+Do not commit credentials, populated environment files, or private deployment information.
 
-## What is not implemented yet
+## Security and Privacy
 
-The current prototype does not yet provide:
+Kestrel handles personal operational information and should be deployed accordingly.
 
-- calendar-aware workload planning;
-- Google `Kestrel Inbox` capture;
-- Google-to-Nextcloud completion synchronization;
-- recurring-task normalization;
-- canonical task creation;
-- Joplin integration;
-- email ingestion;
-- document retrieval;
-- personal RAG/search;
-- LLM-assisted planner judgment;
-- policy-gated authoritative writes.
+The existing prototype intentionally lacks authoritative Nextcloud task-write capability when
+deployed with the recommended read-only account permissions.
 
-These are roadmap items rather than hidden or partially documented features.
+Google projection writes are permitted because the projection is rebuildable derived state.
+Protection of unrelated Google tasks relies on application-level reconciliation boundaries and must
+not be mistaken for service-enforced credential restrictions.
 
-See:
+Future consequential operations should use narrowly scoped connectors, deterministic policy
+enforcement, appropriate authorization, and meaningful audit records.
 
-[`docs/roadmap.md`](docs/roadmap.md)
-
-## Development direction
-
-Kestrel is intended to grow through clearly bounded capabilities.
-
-The longer-term architecture separates:
-
-```text
-Source systems
-    own canonical data
-
-Deterministic connectors
-    move and normalize data
-
-Deterministic policy
-    enforces hard rules
-
-Local models
-    provide judgment
-
-Humans
-    retain authority over consequential actions
-
-Narrow connectors
-    perform explicitly permitted side effects
-```
-
-Future integrations may include:
-
-- calendars;
-- Joplin;
-- email;
-- Nextcloud files;
-- personal search and retrieval;
-- local LLM planning assistance;
-- controlled task creation;
-- cross-source reasoning with provenance and citations.
-
-The goal is not to gradually grant one autonomous agent unrestricted access to everything.
-
-## Documentation
-
-| Document | Purpose |
-| --- | --- |
-| [`docs/ai-usage.md`](docs/ai-usage.md) | AI-assisted development disclosure and attribution |
-| [`docs/architecture.md`](docs/architecture.md) | Current and future system architecture |
-| [`docs/security-model.md`](docs/security-model.md) | Trust boundaries, permissions, and threat model |
-| [`docs/planner-policy.md`](docs/planner-policy.md) | Deterministic planner behavior and scoring |
-| [`docs/setup-reference.md`](docs/setup-reference.md) | Installation and configuration contract |
-| [`docs/guided-setup-prompt.md`](docs/guided-setup-prompt.md) | Recommended interactive installation prompt |
-| [`docs/roadmap.md`](docs/roadmap.md) | Completed work and planned milestones |
-| [`SECURITY.md`](SECURITY.md) | Security reporting and deployment policy |
-
-## Experimental software
-
-Kestrel currently handles personal operational data and should be treated accordingly.
+External correspondence, documents, retrieved information, and model-generated output must not
+independently establish operational authority.
 
 Until the project documents otherwise:
 
-- deploy it only in environments you trust;
-- do not expose development services directly to the public Internet;
-- use dedicated, least-privilege credentials;
-- inspect permissions before connecting new personal-data sources;
-- do not grant an LLM destructive authority over source systems;
-- keep real secrets out of the repository.
+- Deploy Kestrel only in trusted environments.
+- Do not expose development services directly to the public Internet.
+- Use dedicated, least-privilege credentials.
+- Review permissions before connecting personal information sources.
+- Do not grant models unrestricted access to source systems or execution capabilities.
+- Keep sensitive information and credentials outside public source control.
 
-## AI-assisted development
+See the [security model](docs/security-model.md) and [security policy](SECURITY.md) for additional
+details.
+
+## Development Direction
+
+Kestrel is developed primarily to address the practical needs of its project owner.
+
+It is publicly distributed as free and open-source software, both as an engineering portfolio
+project and to make its capabilities available to others who may find them useful.
+
+Development is incremental, adaptive, and oriented toward independently valuable outcomes.
+
+The project should favor practical daily usefulness, appropriate automated testing, meaningful
+verification, and maintainable implementation over speculative features or unnecessary architectural
+complexity.
+
+Development priorities and technical decisions may change as practical experience and new
+information warrant.
+
+See the [contribution guidelines](CONTRIBUTING.md) and [agent instructions](AGENTS.md) for the
+development approach and governance boundaries.
+
+## Documentation
+
+### Product and Planning
+
+| Document | Purpose |
+| --- | --- |
+| [Product vision](docs/vision.md) | Motivation, guiding principles, and long-term direction |
+| [Product requirements](docs/requirements.md) | Behavioral requirements, constraints, and preferences |
+| [Roadmap](docs/roadmap.md) | Prioritized and adaptable development direction |
+| [Ideas backlog](docs/backlog.md) | Captured opportunities and future research |
+| [Development status](docs/status.md) | Current progress and recommended next actions |
+
+### Architecture and Operations
+
+| Document | Purpose |
+| --- | --- |
+| [Architecture](docs/architecture.md) | System architecture and implementation boundaries |
+| [Security model](docs/security-model.md) | Trust boundaries and operational authority |
+| [Planner policy](docs/planner-policy.md) | Deterministic task-planning behavior |
+| [Setup reference](docs/setup-reference.md) | Prototype installation and configuration |
+| [Guided setup prompt](docs/guided-setup-prompt.md) | Interactive prototype installation assistance |
+| [Security policy](SECURITY.md) | Security reporting and deployment cautions |
+
+### Development Governance
+
+| Document | Purpose |
+| --- | --- |
+| [Agent instructions](AGENTS.md) | Development rules and human authority boundaries |
+| [Contribution guidelines](CONTRIBUTING.md) | Project contribution practices |
+| [Development workflows](docs/workflows.md) | Reusable development procedures |
+| [Milestone M0](docs/milestones/m0.md) | Foundation and architecture validation |
+| [AI-assisted development](docs/ai-usage.md) | AI usage disclosure and attribution |
+
+## AI-Assisted Development
 
 Kestrel has been developed with substantial assistance from generative AI, primarily ChatGPT by
 OpenAI.
@@ -371,7 +295,7 @@ interpreted as code and prose authored entirely by hand.
 Adrien Abbey is responsible for the project's direction, integration, testing, maintenance, and
 decisions about what generated material is accepted into the repository.
 
-See [`docs/ai-usage.md`](docs/ai-usage.md) for additional details.
+See [AI-assisted development](docs/ai-usage.md) for additional details.
 
 ## License
 
