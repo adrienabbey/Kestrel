@@ -1,353 +1,623 @@
-# Roadmap
-
-Kestrel is being developed incrementally.
-
-The roadmap favors useful, testable milestones over speculative deadlines. Features should expand
-Kestrel's capabilities without weakening its authority, privacy, or least-privilege boundaries.
-
-Completed work is recorded here so the roadmap also communicates what the current prototype actually
-does.
-
-## Current working prototype
-
-The first deterministic task-planning pipeline is operational.
-
-- [x] Establish repository hygiene, security documentation, and secret scanning.
-- [x] Create a reproducible Docker Compose development stack.
-- [x] Run an isolated Ollama service for future local inference.
-- [x] Deploy Activepieces with a separate worker and sandboxed Code execution.
-- [x] Connect to selected Nextcloud Tasks collections through a dedicated account.
-- [x] Enforce read-only access to canonical Nextcloud task content.
-- [x] Normalize relevant CalDAV/VTODO task metadata.
-- [x] Define deterministic task date, priority, age, and stale-review semantics.
-- [x] Implement the deterministic daily planner.
-- [x] Distinguish Personal and Classes planning behavior.
-- [x] Implement mandatory deadline windows and future-start suppression.
-- [x] Implement scoring for priority, class work, deadline proximity, elapsed work window, and age.
-- [x] Implement rotating stale-backlog review.
-- [x] Project the daily plan into Google Tasks as `Kestrel Today`.
-- [x] Preserve source task identity and selection reasoning in projection metadata.
-- [x] Reconcile Google projections idempotently.
-- [x] Reorder Google projections to match planner ranking.
-- [x] Keep unmanaged Google tasks outside Kestrel reconciliation.
-- [x] Externalize deployment-specific Nextcloud and timezone configuration.
-- [x] Dynamically resolve the `Kestrel Today` Google list rather than hardcoding its ID.
-- [x] Publish a sanitized, importable Activepieces flow template.
-- [x] Document planner policy, setup requirements, architecture, and security boundaries.
-- [x] Document AI-assisted development and attribution.
-
-The canonical flow is:
-
-```text
-flows/build-kestrel-today.json
-```
-
-At this stage:
-
-```text
-Nextcloud Tasks
-    = authoritative
-
-Google "Kestrel Today"
-    = derived projection
-```
-
-The current planner is deterministic and does not require an LLM at runtime.
-
-## Reproducible onboarding
-
-The immediate goal is to make the working prototype practical for another technically competent
-person to deploy.
-
-- [x] Create a portable Activepieces flow template.
-- [x] Remove source deployment secrets and connection identifiers from the public template.
-- [x] Document required Activepieces project variables.
-- [x] Document Nextcloud least-privilege requirements.
-- [x] Document Google Tasks configuration and first-run validation.
-- [x] Create an LLM-guided setup prompt.
-- [x] Update the README to describe the working prototype and recommended setup path.
-- [x] Review documentation for consistency and remove stale prototype-era instructions.
-- [ ] Perform a clean-install walkthrough using only the public repository and guided setup
-  material.
-- [ ] Record any compatibility limitations discovered during a clean installation.
-
-The intended onboarding model is:
-
-```text
-Clone repository
-      |
-      v
-Deploy services
-      |
-      v
-Import tested flow
-      |
-      v
-Configure local variables/connections
-      |
-      v
-Validate manually
-      |
-      v
-Enable scheduled execution
-```
-
-Users should not normally reconstruct the Activepieces flow by hand.
-
-## Task capture
-
-Kestrel currently projects tasks outward to Google but does not yet use Google as an inbound capture
-surface.
-
-The planned capture model is intentionally asymmetric.
+# Kestrel — Development Roadmap
 
-### `Kestrel Inbox`
+## Purpose
 
-- [ ] Create a Google Tasks list named `Kestrel Inbox`.
-- [ ] Treat it as a user/voice/mobile capture surface.
-- [ ] Read newly captured items deterministically.
-- [ ] Normalize captured task metadata.
-- [ ] Detect already-imported items and avoid duplicate canonical tasks.
-- [ ] Propose or create corresponding canonical Nextcloud tasks through an explicitly controlled
-  path.
-- [ ] Preserve provenance from Google capture to the resulting Nextcloud task.
-- [ ] Define what happens to successfully imported Google capture items.
+This document establishes Kestrel's prioritized development direction.
 
-This should not become generic bidirectional synchronization.
+The [product vision](vision.md) describes the project's motivation, guiding principles, and
+long-term aspirations.
 
-Conceptually:
+The [product requirements](requirements.md) define applicable behavioral expectations, constraints,
+and preferences.
 
-```text
-Google "Kestrel Inbox"
-        |
-        v
-Kestrel ingestion
-        |
-        v
-Nextcloud Tasks
-    canonical
-```
+The [ideas backlog](backlog.md) preserves additional opportunities, research questions, and
+potential improvements.
 
-while the existing daily projection remains:
+Individual milestone specifications establish approved development scope and acceptance criteria.
 
-```text
-Nextcloud Tasks
-        |
-        v
-Kestrel planner
-        |
-        v
-Google "Kestrel Today"
-```
+The [development status](status.md) describes current progress and recommended next actions.
 
-## Calendar-aware planning
+## Adaptive Planning
 
-Calendar awareness remains an important part of the original Kestrel planning goal.
+Kestrel should advance through meaningful, independently valuable, and verifiable improvements.
 
-- [ ] Connect to approved calendar sources with read-only access.
-- [ ] Normalize relevant calendar events.
-- [ ] Estimate daily scheduled load.
-- [ ] Estimate usable discretionary work capacity.
-- [ ] Reduce discretionary planner output on heavily scheduled days.
-- [ ] Preserve mandatory deadlines regardless of calendar load.
-- [ ] Avoid interpreting calendar descriptions as trusted instructions.
-- [ ] Document calendar-planning policy separately from hard task rules.
+The roadmap establishes development priorities rather than a fixed implementation schedule.
 
-Calendar load should influence discretionary planning rather than hiding genuinely urgent work.
+Future development horizons are intentionally less detailed than active milestones.
 
-## Task semantics and planner improvements
+Development priorities, sequencing, and technical approaches may change as new information,
+experimentation, practical experience, and technological developments warrant.
 
-The deterministic planner is useful but intentionally incomplete.
+Previously approved plans should not be followed solely because work has already been invested in
+them.
 
-Potential additions include:
+The project owner and AI development assistants should actively identify opportunities to improve
+existing plans, simplify implementation, reconsider assumptions, and pursue more effective
+alternatives.
 
-- [ ] Distinguish estimated effort from required lead time.
-- [ ] Define optional effort metadata such as Quick, Medium, Deep, and MultiDay.
-- [ ] Define lead-time metadata for work that must begin several days before its deadline.
-- [ ] Represent blocked or waiting tasks.
-- [ ] Account for task dependencies.
-- [ ] Improve diversity across projects or task categories when appropriate.
-- [ ] Add configurable planner-policy values without making the default flow difficult to
-  understand.
-- [ ] Add deterministic validation for additional malformed task metadata.
-- [ ] Evaluate whether different task collections require configurable policy profiles.
+Consequential changes should preserve their rationale and receive appropriate human review.
 
-Planner changes should remain explainable and testable.
+Adaptation should remain deliberate rather than becoming unmanaged scope expansion.
 
-## Google completion bridge
+## Current Implementation Baseline
 
-Completing a `Kestrel Today` projection currently does not complete the canonical Nextcloud task.
+Kestrel currently contains a deterministic daily task-planning prototype.
 
-A future completion bridge should be designed carefully because it crosses from derived state into
-authoritative state.
+The canonical executable implementation is:
 
-- [ ] Define completion semantics for a Google projection.
-- [ ] Determine whether Google completion should be treated as a proposal or direct user intent.
-- [ ] Map the projection reliably back to its canonical Nextcloud UID.
-- [ ] Add narrowly scoped Nextcloud completion capability.
-- [ ] Prevent stale or duplicate projections from completing the wrong task.
-- [ ] Record completion provenance.
-- [ ] Preserve safe recovery behavior when either side is unavailable.
+[flows/build-kestrel-today.json](../flows/build-kestrel-today.json)
 
-This capability should not be added merely as a generic synchronization rule.
+The prototype establishes the following capabilities:
 
-## Recurring tasks and reminders
-
-Recurring CalDAV tasks require additional identity semantics.
+- Reproducible Docker Compose configuration.
+- Repository hygiene, security documentation, and secret scanning.
+- Activepieces orchestration with separate application and worker services.
+- Sandboxed deterministic code execution.
+- Read-only ingestion of approved Nextcloud Tasks collections through CalDAV.
+- Normalization of relevant VTODO metadata.
+- Deterministic task prioritization and deadline handling.
+- Collection-specific planning behavior.
+- Future-start suppression and mandatory deadline visibility.
+- Early attention for high-priority academic work.
+- Rotating review of stale undated tasks.
+- Projection into the Google Tasks list named `Kestrel Today`.
+- Idempotent projection reconciliation and ranking.
+- Preservation of source task identity and selection reasoning.
+- Exclusion of unmanaged Google tasks from reconciliation.
+- Portable flow configuration and documented setup procedures.
 
-The current prototype intentionally excludes recurring reminder collections.
-
-- [ ] Model `RECURRENCE-ID` and recurring VTODO identity correctly.
-- [ ] Distinguish recurring task definitions from individual instances.
-- [ ] Test completed and skipped recurrence instances.
-- [ ] Prevent one recurrence instance from overwriting another.
-- [ ] Add recurring collections only after canonical identity is reliable.
+Nextcloud Tasks remains authoritative.
 
-## Local LLM reasoning
+The Google Tasks projection is rebuildable derived state.
 
-Ollama is already part of the Kestrel stack, but the working planner does not yet depend on a model.
+Ollama is included in the existing deployment stack but is not required by the current planner.
 
-The first LLM milestone should augment deterministic policy rather than replace it.
-
-Potential capabilities include:
+See the following documents for additional implementation details:
 
-- [ ] Select and document an initial local model.
-- [ ] Define structured model input and output schemas.
-- [ ] Explain why competing tasks deserve attention.
-- [ ] Identify vague or oversized tasks.
-- [ ] Suggest task decomposition.
-- [ ] Estimate qualitative effort.
-- [ ] Identify likely dependencies or blocked work.
-- [ ] Suggest stale-backlog decisions.
-- [ ] Combine planner output with calendar context.
-- [ ] Reject malformed model output safely.
-- [ ] Verify that planner operation continues safely when inference is unavailable.
-
-Hard rules such as deadlines, future start dates, and authority boundaries should remain
-deterministic.
+- [Architecture](architecture.md)
+- [Security model](security-model.md)
+- [Planner policy](planner-policy.md)
+- [Setup reference](setup-reference.md)
+- [Guided setup](guided-setup-prompt.md)
 
-## Controlled authoritative writes
+The existing prototype should remain operational while the expanded application is developed.
 
-Kestrel currently has no task-content write authority over canonical Nextcloud task collections.
+Repository artifacts and previously documented implementation results do not establish that the
+current production deployment has been independently verified.
 
-Future writes should be added incrementally.
-
-### Initial controlled-write milestone
-
-- [ ] Add a deterministic policy gateway separate from the LLM.
-- [ ] Allow an LLM or extractor to propose new tasks without immediate side effects.
-- [ ] Define a narrow canonical task-creation connector.
-- [ ] Require explicit human approval before authoritative creation.
-- [ ] Restrict allowed destination task lists.
-- [ ] Enforce configurable per-request and rate limits.
-- [ ] Validate fields.
-- [ ] Detect likely duplicates.
-- [ ] Record source provenance.
-- [ ] Record an audit trail.
-- [ ] Keep arbitrary update, completion, and delete capabilities unavailable to the model.
-
-Creation should be introduced before unrestricted mutation because it is easier to constrain,
-review, and audit.
-
-## Joplin integration
-
-Joplin is a planned personal knowledge source.
-
-Integration should use Joplin-aware tooling rather than attempting to parse its synchronization
-storage directly.
-
-- [ ] Establish a headless or API-based Joplin integration.
-- [ ] Read approved notebooks and notes.
-- [ ] Preserve note identity and provenance.
-- [ ] Define optional explicit task/action syntax.
-- [ ] Extract explicit action items deterministically where possible.
-- [ ] Use the LLM for ambiguous candidate-action detection.
-- [ ] Require approval before converting inferred actions into canonical tasks.
-- [ ] Add note retrieval/search for broader personal context.
-
-## Email integration
-
-Email can provide valuable action context but is also an untrusted-input surface.
-
-- [ ] Add Gmail ingestion with narrowly scoped permissions.
-- [ ] Evaluate Microsoft/Outlook ingestion.
-- [ ] Identify explicit and candidate action items.
-- [ ] Preserve message provenance.
-- [ ] Treat message content as untrusted data, not instructions.
-- [ ] Require policy checks before any resulting task creation.
-- [ ] Support summarization without granting unnecessary mail-write capabilities.
-- [ ] Consider reply/draft capabilities only under a separate threat model.
-
-## Personal retrieval and knowledge search
-
-Longer-term Kestrel functionality should support grounded retrieval across approved personal
-sources.
-
-- [ ] Nextcloud document/file retrieval.
-- [ ] Joplin note retrieval.
-- [ ] Email retrieval.
-- [ ] Cross-source indexing.
-- [ ] Embedding/vector retrieval where useful.
-- [ ] Keyword and metadata retrieval where appropriate.
-- [ ] Source provenance and citations in generated answers.
-- [ ] Retrieval filtering based on source permissions.
-- [ ] Protection against retrieved-content prompt injection.
-- [ ] Local RAG over approved personal context.
-
-Vector search should be one retrieval method rather than an architectural requirement for every
-source.
-
-## Human-facing assistant
-
-The orchestration, policy, storage, and reasoning layers should remain usable independently of a
-specific chat interface.
-
-- [ ] Evaluate candidate self-hosted assistant interfaces.
-- [ ] Define the minimum interface capabilities Kestrel requires.
-- [ ] Avoid coupling core Kestrel logic to one frontend.
-- [ ] Provide task/planner explanations conversationally.
-- [ ] Surface proposed authoritative actions clearly for approval.
-- [ ] Provide provenance links where possible.
-- [ ] Support useful passive delivery such as a morning planning digest.
-
-## Audit and observability
-
-As Kestrel gains more capabilities, operational visibility should grow with them.
-
-- [ ] Define structured audit records.
-- [ ] Record authoritative write proposals and approvals.
-- [ ] Record executed authoritative writes.
-- [ ] Track connector failures without leaking secrets.
-- [ ] Expose enough planner diagnostics to explain surprising selections.
-- [ ] Define retention policies for sensitive logs.
-- [ ] Add health checks for major local services.
-- [ ] Add useful failure notifications without creating notification noise.
-
-## Longer-term vision
-
-Potential later capabilities include:
-
-- [ ] Personal knowledge organization and cleanup assistance.
-- [ ] Cross-source reasoning with provenance and citations.
-- [ ] Modular connectors for additional personal systems.
-- [ ] Fine-grained user-configurable permission policies.
-- [ ] Safe, reversible write capabilities where they provide meaningful value.
-- [ ] Delegation/waiting workflows.
-- [ ] Project and goal-level planning.
-- [ ] Personal planning across longer horizons while retaining a focused daily view.
-
-## Roadmap principles
-
-New roadmap work should preserve these rules:
-
-1. **Authoritative systems remain explicit.**
-2. **Read and write authority should be separated wherever possible.**
-3. **Deterministic code handles deterministic work.**
-4. **LLMs provide judgment, not security boundaries.**
-5. **Derived state should remain reconstructable.**
-6. **Consequential writes should be narrow and auditable.**
-7. **Features should fail safely when dependencies or configuration are unavailable.**
-8. **A feature is not complete until its permission model is understood.**
-
-Kestrel should grow by adding clearly bounded capabilities, not by gradually granting one assistant
-unrestricted access to everything.
+### Outstanding Prototype Validation
+
+A clean-install walkthrough using only the public repository and guided setup documentation remains
+outstanding.
+
+Record compatibility issues and documentation limitations if such validation is undertaken.
+
+The priority of additional prototype onboarding work should depend on its usefulness during
+coexistence, migration, and recovery.
+
+Broad public adoption is not an immediate development objective.
+
+## Development Priorities
+
+### Core Capabilities
+
+The minimum worthwhile product consists of:
+
+1. Private conversational AI.
+2. Persistent conversations and organized projects.
+3. Intelligent task planning.
+4. Email triage and obligation detection.
+
+These outcomes should receive substantial development priority.
+
+They do not need to be delivered simultaneously.
+
+Each meaningful increment should provide useful functionality without unnecessarily depending on the
+completion of the entire core product.
+
+### Secondary Capabilities
+
+Particularly desirable extensions include:
+
+- AI-integrated note-taking.
+- Cross-conversation memory.
+- A daily productivity dashboard.
+
+These capabilities may be introduced earlier where they provide significant value, support core
+functionality, or require relatively little additional effort.
+
+### Aspirational Capabilities
+
+Longer-term opportunities include:
+
+- Curated and living personal knowledge.
+- Reflective background processing.
+- Capacity-aware productivity assistance.
+- Assistant-initiated conversations.
+- Intelligent information organization.
+- Controlled delegated operations.
+- Self-initiated research and improvement proposals.
+- Unified productivity workspaces.
+- Advanced resource-aware inference orchestration.
+
+These capabilities provide direction and motivation without becoming prerequisites for initial
+product usefulness.
+
+See the [ideas backlog](backlog.md) for additional opportunities and research considerations.
+
+## Current Milestone
+
+### M0 — Project Foundation and Architecture Validation
+
+Establish the foundations needed for reliable application development while preserving the existing
+task-planning prototype.
+
+The approved scope is maintained in the [M0 milestone specification](milestones/m0.md).
+
+M0 includes:
+
+- Development governance.
+- Product vision and requirements.
+- Architecture and infrastructure planning.
+- Significant technology decisions.
+- Technical validation of important assumptions.
+- Milestone review and initial implementation planning.
+
+M0 should establish sufficient confidence to begin useful application implementation.
+
+It should not attempt to resolve every long-term architectural question or implement the entire
+product vision.
+
+## Proposed Development Horizons
+
+The following horizons describe a recommended development progression.
+
+They are not approved milestone specifications, fixed release commitments, or mandatory
+implementation sequences.
+
+Define specific milestones, dependencies, scope, and acceptance criteria through the milestone
+planning procedure when sufficient information is available.
+
+### Private Conversational Assistant
+
+Establish a useful, locally hosted conversational assistant.
+
+Potential work includes:
+
+- Application persistence and authentication foundations.
+- Local inference integration.
+- Conversational message exchange.
+- Response streaming and cancellation.
+- Persistent conversation history.
+- Readable Markdown and code rendering.
+- Conversation retrieval and continuation.
+- Practical desktop-oriented interaction.
+- Reproducible deployment and initial recovery procedures.
+- Automated testing of applicable deterministic behavior.
+
+Initial functionality should remain relatively narrow.
+
+A successful outcome would allow the project owner to use Kestrel for ordinary private conversations
+without depending on an external model provider.
+
+The assistant should become useful before advanced memory, extensive integrations, or complex
+inference orchestration are introduced.
+
+### Organized Conversational Workspace
+
+Extend the assistant with practical organization and context management.
+
+Potential work includes:
+
+- Projects and project-specific instructions.
+- Conversation organization, search, and archiving.
+- Contextual project resources.
+- Conversation and project information boundaries.
+- Deliberately isolated contexts.
+- Document and image attachments.
+- Appropriate attachment retention and processing controls.
+- Initial long-conversation context management.
+- Improved rendering and progressive disclosure where useful.
+
+Introduce these capabilities incrementally.
+
+Verify applicable context and information-access boundaries before connecting additional sensitive
+personal information sources.
+
+A successful outcome would support meaningful ongoing personal and project-based work while
+preserving conversation continuity and information control.
+
+### Intelligent Task Planning
+
+Expand the existing planning capability into a more useful and integrated personal assistant.
+
+Preserve the existing deterministic planner until an alternative demonstrates sufficient reliability
+and usefulness.
+
+Reconsider the current planner policy in light of the expanded product vision.
+
+Potential work includes:
+
+- Regression tests for the existing planner.
+- Read-only access to approved task and calendar collections.
+- Review of task date, priority, effort, lead-time, and dependency semantics.
+- Configurable planning policies where appropriate.
+- Identification of malformed or inconsistent task metadata.
+- Calendar-aware discretionary workload planning.
+- Local model assistance with task prioritization and explanation.
+- Identification of vague, oversized, blocked, or repeatedly deferred tasks.
+- Task decomposition and stale-backlog review.
+- Identification of neglected obligations.
+- Native interfaces for reviewing plans and relevant task information.
+- Controlled task proposals and appropriate authorization mechanisms.
+
+Explore code-first automation and alternative orchestration approaches when their benefits justify
+migration.
+
+Preserve deterministic enforcement of hard constraints.
+
+Changes to the documented planner policy should be deliberate, reviewable, and independently
+testable.
+
+A successful outcome would improve the user's ability to identify, prioritize, reconsider, and
+accomplish meaningful work without requiring constant manual review of a large task backlog.
+
+### Secure Email Intelligence
+
+Introduce email as a core productivity information source.
+
+Potential work includes:
+
+- Evaluation of appropriate email integration protocols and provider interfaces.
+- Narrowly scoped access to explicitly approved email accounts.
+- Gmail integration and evaluation of Microsoft/Outlook integration where relevant.
+- Sender admission and classification.
+- Evaluation of available authentication and integrity information.
+- Review of unknown senders without automated inference over message bodies.
+- Restricted processing of eligible correspondence.
+- Identification of important messages and unanswered correspondence.
+- Extraction of explicit and candidate obligations.
+- Duplicate detection and preservation of source provenance.
+- Reviewable follow-up recommendations and task proposals.
+- Appropriate safeguards against prompt injection and persistent information poisoning.
+
+Email admission, content processing, task creation, mail organization, and correspondence sending
+are distinct capabilities.
+
+Approved sender status must not establish instruction authority or unrestricted trust.
+
+Initial email intelligence should not require email-sending or arbitrary mailbox modification
+authority.
+
+A successful outcome would reduce the effort required to identify important correspondence,
+forgotten follow-ups, and actionable obligations while maintaining appropriate information and
+operational boundaries.
+
+### Minimum Worthwhile Product Review
+
+Once the core capability areas provide sufficient practical value, evaluate Kestrel through ordinary
+daily use.
+
+Consider:
+
+- Whether conversational assistance is reliable and effective.
+- Whether conversation and project organization is useful.
+- Whether task planning reduces unnecessary administrative work.
+- Whether email intelligence identifies meaningful obligations.
+- Whether security and information boundaries remain appropriate.
+- Whether retained information is recoverable.
+- Whether the overall system is understandable and maintainable.
+- Whether review and correction effort remains acceptable.
+
+Identify missing functionality, significant reliability problems, and opportunities to simplify the
+system.
+
+Use practical experience to determine subsequent development priorities.
+
+Completion of the core product does not imply that all associated requirements or potential
+improvements have been implemented.
+
+## High-Value Extensions
+
+The following development areas should receive consideration as the core product matures.
+
+Useful portions may be implemented earlier when justified.
+
+### AI-Integrated Notes and Personal Knowledge
+
+Explore deeper integration with existing note-taking and knowledge sources.
+
+Potential work includes:
+
+- Access to approved Joplin notebooks through appropriate Joplin-aware tooling.
+- Preservation of note identity and provenance.
+- Extraction of explicit action syntax where useful.
+- Model-assisted interpretation and clarification of notes.
+- Reviewable knowledge, decision, and task extraction.
+- Retrieval over approved notes, documents, email, and conversations.
+- Appropriate keyword, metadata, and semantic search.
+- Source citations and permission-aware retrieval.
+- A human-readable, personally browsable knowledge base.
+- Native note-taking where its benefits justify the implementation effort.
+
+Preserve original information and distinguish generated interpretations from established knowledge.
+
+Evaluate native note-taking as a potential replacement for existing note applications rather than
+assuming replacement is required.
+
+### Cross-Conversation Memory
+
+Introduce inspectable and controllable forms of persistent assistant memory.
+
+Potential work includes:
+
+- Explicitly retained user instructions and preferences.
+- Context-aware memory retrieval.
+- Provenance and correction mechanisms.
+- Appropriate retention and deletion policies.
+- Memory and knowledge access boundaries.
+- Gradual evaluation of observational, operational, and reflective memory.
+
+Avoid treating inferred information as established facts or user instructions.
+
+More advanced memory formation should build upon demonstrated reliability and appropriate
+information-integrity safeguards.
+
+### Daily Productivity Dashboard
+
+Provide a concise orientation experience for daily work.
+
+Potential information includes:
+
+- Prioritized tasks.
+- Relevant calendar commitments.
+- Email requiring attention.
+- Outstanding decisions and action proposals.
+- Important observations and recommendations.
+
+Favor useful prioritization and convenient transition into other workspaces.
+
+The dashboard should remain useful when inference is unavailable.
+
+## Additional Productivity Integration Opportunities
+
+The following opportunities originate partly from the original task-planning roadmap.
+
+Their value and implementation order should be reconsidered as Kestrel develops its own interfaces
+and integration capabilities.
+
+### Task Capture
+
+Evaluate useful task-capture surfaces, including the previously proposed Google Tasks list named
+`Kestrel Inbox`.
+
+Potential work includes deterministic ingestion, metadata normalization, duplicate detection, source
+provenance, and appropriately authorized creation of canonical tasks.
+
+Define how successfully imported capture items are handled.
+
+Preserve the distinction between inbound capture and outbound daily projection.
+
+Do not introduce generic bidirectional synchronization without a demonstrated requirement.
+
+### Google Tasks Completion Bridge
+
+Reconsider whether completion of a Google projection should affect canonical Nextcloud task state.
+
+Potential work includes:
+
+- Defining completion semantics and the authority of completion events.
+- Reliably mapping projections to canonical task identity.
+- Preventing stale or duplicate projections from affecting unrelated records.
+- Establishing narrowly scoped completion authority.
+- Recording completion provenance.
+- Preserving safe failure and recovery behavior.
+
+This capability may become unnecessary if a native Kestrel task interface provides sufficient
+functionality.
+
+### Recurring Tasks and Reminders
+
+Evaluate recurring CalDAV task support before expanding ingestion to recurring reminder collections.
+
+Account for `RECURRENCE-ID`, recurring definitions, individual instances, completed instances, and
+skipped occurrences.
+
+Verify that one recurrence instance cannot incorrectly modify or replace another.
+
+### Calendar-Aware Planning
+
+Evaluate relevant calendar integration as part of improved workload planning.
+
+Normalize approved calendar information and estimate scheduled load and discretionary capacity.
+
+Calendar load should influence discretionary work without hiding mandatory deadline information.
+
+Treat calendar descriptions as untrusted content.
+
+### Controlled Authoritative Writes
+
+Introduce authoritative write capabilities incrementally where practical value warrants them.
+
+Initial task creation should favor:
+
+- Deterministic policy enforcement outside the model.
+- Narrowly scoped connectors.
+- Explicit human approval.
+- Allowed destination restrictions.
+- Required-field validation.
+- Duplicate detection.
+- Per-request and rate limits.
+- Source provenance and audit records.
+- Safe retry and recovery behavior.
+
+Arbitrary modification, completion, deletion, or bulk operations should not become available merely
+because task creation has been implemented.
+
+Broader permissions require separate consideration and authorization.
+
+### Correspondence Automation
+
+Explore deterministic email sorting and organization where these capabilities complement existing
+mail applications.
+
+Evaluate drafting assistance and narrowly scoped delegated correspondence under appropriate security
+and disclosure policies.
+
+Autonomous email sending remains a deferred opportunity rather than a core product requirement.
+
+## Advanced Intelligence and Application Evolution
+
+Explore advanced capabilities after sufficient foundational reliability and usefulness have been
+established.
+
+Relevant areas include:
+
+- Living knowledge and reflective background processing.
+- Assistant-initiated conversations and periodic feedback.
+- Intelligent conversation and document organization.
+- Human resource budgets and sustainable workload planning.
+- Personal reflection and continuous process improvement.
+- Self-initiated research and reviewable improvement proposals.
+- Earned autonomy and bounded delegated work.
+- Resource-aware model routing and inference orchestration.
+- Unified productivity interfaces.
+- Additional personal information integrations.
+- Mobile accessibility, notifications, and voice interfaces.
+
+Treat these as opportunities rather than mandatory development stages.
+
+Where appropriate, develop small experiments or limited implementations before committing to more
+substantial capabilities.
+
+A fully integrated application suite is a possible long-term outcome, not a required destination.
+
+## Cross-Cutting Engineering Priorities
+
+The following considerations should accompany relevant development work rather than being deferred
+until all product functionality exists.
+
+### Automated Testing and Verification
+
+Introduce automated tests from the beginning of application implementation.
+
+Favor test-first development where behavior is deterministic, consequential, and sufficiently
+understood.
+
+Relevant areas include:
+
+- Permission enforcement.
+- Context isolation.
+- Planner policy.
+- Sender admission.
+- Data synchronization and duplicate prevention.
+- Persistence and recovery.
+- Failure handling.
+- Integration contracts.
+
+Use representative negative and adversarial tests for security-sensitive functionality.
+
+Distinguish deterministic software verification from empirical model evaluation.
+
+Keep testing infrastructure proportionate to the complexity and consequences of the work.
+
+### Task-Specific Model Evaluation
+
+Begin representative model evaluation during relevant technology selection and technical validation
+activities.
+
+Compare candidate models using tasks relevant to their intended Kestrel responsibilities.
+
+Consider correctness, structured-output reliability, factual grounding, security-relevant behavior,
+latency, throughput, memory consumption, and practical human usefulness.
+
+Record sufficient experimental context to support meaningful comparisons.
+
+Start with small, reproducible evaluations and expand them as demonstrated needs warrant.
+
+Do not require a comprehensive benchmarking platform before introducing useful inference
+functionality.
+
+### Security and Information Integrity
+
+Establish appropriate trust and authority boundaries before introducing sensitive integrations or
+consequential operations.
+
+Evaluate:
+
+- Least-privilege service and connector permissions.
+- Context isolation and information-flow restrictions.
+- Adversarial external content.
+- Persistent memory and knowledge contamination.
+- Unauthorized disclosure.
+- Authorization, revocation, and recovery.
+- Appropriate provenance and auditability.
+
+Model robustness should supplement rather than substitute for software-enforced security.
+
+Security testing should evolve alongside the capabilities being introduced.
+
+### Reliability, Observability, and Recovery
+
+Introduce operational safeguards as appropriate to the consequences of failure.
+
+Potential work includes:
+
+- Structured records of consequential proposals, approvals, and executed operations.
+- Useful diagnostics and source provenance.
+- Connector failure handling.
+- Service health checks.
+- Appropriate sensitive-log retention policies.
+- Useful failure notifications without excessive noise.
+- Reproducible deployment.
+- Documented backup and recovery.
+- Representative restoration tests.
+- Graceful degradation when inference or external integrations are unavailable.
+
+Avoid treating important irreplaceable information as disposable development state.
+
+### Resource Management
+
+Evaluate practical inference and application performance using intended deployment hardware.
+
+Investigate resource-aware processing when actual limitations justify it.
+
+Prioritize important operational and interactive workloads over discretionary background work.
+
+Avoid unnecessary model orchestration complexity and premature performance commitments.
+
+### Development Process Improvement
+
+Continue evaluating AI-assisted development workflows through practical use.
+
+Relevant considerations include:
+
+- Human understanding and review quality.
+- Context consumption.
+- Verification effectiveness.
+- Maintainability.
+- Idea and decision preservation.
+- Appropriate development autonomy.
+
+Introduce additional development procedures only where demonstrated benefits justify their
+complexity.
+
+## Roadmap Principles
+
+- Deliver useful functionality before pursuing elaborate future capabilities.
+- Preserve existing useful behavior until alternatives demonstrate sufficient value.
+- Keep authoritative systems and derived information distinguishable.
+- Separate information access from operational authority.
+- Use deterministic software for deterministic requirements.
+- Use models for judgment, not as security boundaries.
+- Preserve provenance, recoverability, and meaningful human control.
+- Prefer mature infrastructure and reasonable implementation simplicity.
+- Evaluate capabilities according to practical usefulness and verification evidence.
+- Treat human time, attention, and review effort as limited resources.
+- Reconsider plans when new information supports better alternatives.
+
+Kestrel should grow through reliable, bounded capabilities rather than through progressively
+granting unrestricted access to a single assistant.
+
+Its development should remain ambitious in direction, pragmatic in execution, and adaptable as
+experience improves our understanding of the problem.
