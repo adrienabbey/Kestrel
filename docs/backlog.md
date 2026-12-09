@@ -314,6 +314,39 @@ limitations.
 
 Preserve original source identity and applicable context restrictions.
 
+### Scanned document processing and collaborative editing
+
+Status: Captured
+
+Support conversational interaction with paper documents captured using mobile document scanning
+applications, such as the Nextcloud Android app, and manually supplied to Kestrel.
+
+Potential capabilities include:
+
+- Processing scanned PDF documents and images.
+- Extracting printed and handwritten text.
+- Interpreting document layouts, tables, and other visual elements.
+- Answering questions grounded in supplied documents.
+- Reconstructing scanned documents into editable representations.
+- Collaboratively modifying and transforming reconstructed documents.
+- Comparing document versions.
+- Exporting generated documents in editable formats.
+- Convenient selection of source documents from Nextcloud.
+
+Evaluate conventional document parsing, optical character recognition, multimodal language models,
+and hybrid processing approaches using local inference infrastructure.
+
+Distinguish faithful transcription from interpretation and intentional revision. Identify uncertain
+or illegible source content rather than silently fabricating information.
+
+Preserve original documents, source provenance, and applicable context and retention boundaries.
+
+Initial implementations need not depend on automated ingestion, comprehensive document indexing, or
+persistent knowledge extraction.
+
+Reconsider this capability after foundational conversational and attachment functionality has
+demonstrated sufficient maturity.
+
 ### Document lifecycle and retention
 
 Status: Captured
