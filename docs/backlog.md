@@ -532,6 +532,14 @@ Status: Captured
 
 Reconsider the existing deterministic planner policy in light of the expanded product vision.
 
+Early owner feedback: although the deterministic projection worked as a proof of concept, its
+separate task list did not become part of the regular workflow and was largely ignored. Treat
+continued engagement and reduced cognitive/administrative burden as usability outcomes, not merely
+successful task ranking. Integrate planning into a workspace the user already has meaningful reason
+to visit. Consider a reversible pause of the prototype before replacement if continued operation
+provides little value; retain its implementation and policy as a regression-test baseline. This is
+not approval to stop services or remove data.
+
 Preserve the existing [planner policy](planner-policy.md) as the documented baseline until
 intentional changes have been evaluated and approved.
 
@@ -1196,6 +1204,14 @@ Status: Captured
 
 Develop version-controlled deployment and infrastructure configuration with appropriate automation
 and verification.
+
+Separate reusable public product documentation and templates from authorized private installation
+records. Consider optional deployment-context routing in session initialization and handoff after
+practical use demonstrates a need. Avoid maintaining duplicate application repositories or
+publishing private deployment details. Keep credentials outside both public and private Git
+repositories. Future opportunities include cloud-init/Ansible provisioning, configuration
+consistency checks, operational runbooks, and disaster-recovery exercises; none are prerequisites
+for initial application development.
 
 ### Staging and controlled release promotion
 
