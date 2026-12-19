@@ -80,7 +80,11 @@ See the following documents for additional implementation details:
 - [Setup reference](setup-reference.md)
 - [Guided setup](guided-setup-prompt.md)
 
-The existing prototype should remain operational while the expanded application is developed.
+The existing prototype should remain operational while the expanded application is developed unless
+a separately reviewed operational pause is approved. The owner reported limited engagement with
+the separate daily task projection; preserving the implementation and policy may be more valuable
+than keeping it continuously running. See [the current checkpoint](status.md#m03-checkpoint) for
+the pending decision.
 
 Repository artifacts and previously documented implementation results do not establish that the
 current production deployment has been independently verified.
@@ -232,8 +236,8 @@ preserving conversation continuity and information control.
 
 Expand the existing planning capability into a more useful and integrated personal assistant.
 
-Preserve the existing deterministic planner until an alternative demonstrates sufficient reliability
-and usefulness.
+Preserve the existing deterministic planner and policy until an alternative demonstrates sufficient
+reliability and usefulness. Its operational disposition is a separate reviewed decision.
 
 Reconsider the current planner policy in light of the expanded product vision.
 
