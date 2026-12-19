@@ -208,6 +208,21 @@ entire backlog into every development session.
 Continue evaluating the development methodology through practical use. The M0 milestone review
 provides an explicit checkpoint for broader workflow evaluation.
 
+A December 2026 discussion explored evidence-based human review and a risk-adjusted approach to
+AI-assisted development. Proposed verification layers, acceptance tests, explicit stop conditions,
+protected checks, and evidence-bearing briefings are captured in the backlog under
+[automated testing](backlog.md#automated-testing-and-test-driven-development),
+[verification traceability](backlog.md#requirements-and-verification-traceability),
+[CI and delivery](backlog.md#continuous-integration-and-delivery), and
+[bounded autonomy](backlog.md#bounded-development-agent-autonomy). These are proposals, not changes
+to current governance or development permissions.
+
+Resume the existing M0.3 architecture and security checkpoint when Kestrel returns to active focus.
+During M0.5, evaluate lightweight reproducible verification on technical prototypes; at M0.6,
+use the workflow maintenance procedure to review the evidence and decide which practices to adopt
+for subsequent implementation. No new milestone, deadline, or implementation blocker is
+established by this discussion.
+
 ## Verification
 
 Repository documentation and committed development workflows have been reviewed.
@@ -246,5 +261,10 @@ No new production services, migrations, or prototype suspension have been perfor
 
 The local working tree and current production deployment have not been independently inspected
 during the development governance review.
+
+The verification methodology discussion reviewed the current governance, backlog, milestone,
+existing Gitleaks pre-commit hook and GitHub Actions secret-scan workflow. No new verification
+mechanisms, application tests, or CI gates were implemented or run; their effectiveness and
+tool selection remain to be evaluated.
 
 Update this section as work is implemented and verified.
