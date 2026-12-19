@@ -570,6 +570,46 @@ Graceful failure does not mean suppressing errors.
 
 It means errors should stop at a safe boundary without damaging authoritative data.
 
+## Proposed reference deployment
+
+The expanded application should support persistent services and compute-intensive inference on
+separate hosts. This is a proposed reference deployment for M0.3, not a universal hardware
+requirement or a validated production configuration. A single-host deployment may be appropriate
+when it preserves the same logical responsibilities and safety boundaries.
+
+| Location | Responsibilities |
+| --- | --- |
+| Dedicated application VM | Web UI, backend, persistent application data, deterministic policy, scheduling, and approved integration connectors |
+| Local compute host | Model serving, embedding generation, replaceable model artifacts, and heavy computation |
+| Existing source services | Authoritative external information and independently managed service state |
+
+Prefer independently managed Docker Compose stacks and reproducible VM provisioning (for example,
+Ubuntu cloud images and cloud-init). Keep the application modular without assuming each logical
+responsibility needs a separate network service. Prefer fast storage for application persistence
+and databases; add capacity-oriented storage for large attachments or archives when justified.
+Thin provisioning and compression can help efficient allocation, but monitor actual pool usage,
+snapshot retention, and recovery capacity. Actual resource allocations are deployment-specific.
+
+Application access should use authenticated HTTPS over an approved private network or VPN. The
+application should reach only authorized source services and inference endpoints. Shared network
+membership alone must not grant permission to access inference. Restrict published service ports,
+keep internal databases and worker interfaces private, and validate cross-host access and failure
+behavior during technical validation. Authentication and precise isolation mechanisms remain open
+for M0.3/M0.4 review.
+
+Persistent conversations, projects, and other irreplaceable application state belong with the
+application rather than the inference host. Conventional access and deterministic operations should
+remain available when inference is unavailable. Distinguish recovery of irreplaceable data from
+redeployment of reproducible configuration, rebuilding of derived indexes or projections, and
+replacement of downloadable model weights. Use VM snapshots for rollback, independent backups for
+loss recovery, and appropriate application exports or logical backups; validate restore before
+relying on production data. Same-host storage redundancy is not independent disaster recovery.
+
+The existing planner can coexist during development; alternatively, a reversible operational
+pause may be approved separately without abandoning its policy or implementation. Do not migrate
+or remove existing services solely to implement this reference architecture. See the
+[development status](status.md#m03-checkpoint) for the remaining decisions and validation limits.
+
 ## Current infrastructure
 
 The current Compose stack contains:
