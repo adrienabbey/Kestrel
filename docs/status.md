@@ -20,8 +20,11 @@ Tasks, Activepieces, and Google Tasks.
 
 Ollama is present in the deployment stack for future local inference capabilities.
 
-The existing prototype should remain operational while the expanded application architecture is
-evaluated.
+The existing prototype remains the reference implementation. The previously accepted continuity
+policy is to keep it operational during expansion; the owner is open to suspending it because the
+separate daily task projection has not become a useful part of the regular workflow. A reversible
+pause is proposed, not performed or finally approved. Preserve its implementation, policy, source
+data, and reconstruction information regardless of the operational decision.
 
 The current production deployment has not been independently verified during M0.
 
@@ -110,8 +113,9 @@ milestones.
 
 The backlog preserves additional development ideas without establishing implementation commitments.
 
-The existing deterministic planner should remain operational. Its documented policy remains the
-baseline pending an explicitly reviewed successor policy.
+The documented deterministic planner policy remains the baseline pending an explicitly reviewed
+successor policy. See the existing implementation above for the pending operational-disposition
+decision.
 
 Google Tasks currently provides a convenient Android-accessible projection. It is not a permanent
 product requirement.
@@ -139,20 +143,43 @@ Relevant considerations include:
 Do not attempt to resolve every long-term architectural question before beginning useful application
 development.
 
+## M0.3 Checkpoint
+
+The initial infrastructure inventory and service-placement discussion are complete. The project
+owner prefers a dedicated virtual machine for persistent application services, a separate local
+compute host for inference, and independently managed Compose stacks. Ubuntu cloud images,
+cloud-init, and thin-provisioned storage are suitable deployment preferences, not product
+requirements. Existing private-network, DNS, certificate, and backup infrastructure can be reused.
+See [the proposed reference deployment architecture](architecture.md#proposed-reference-deployment).
+
+The concrete host sizing, storage allocation, network topology, and recovery arrangements are
+installation-specific. Keep them in authorized private infrastructure records rather than public
+product documentation. A separate private deployment companion repository was proposed; decide
+whether existing private infrastructure records suffice before creating another repository. Access
+private context only when expressly authorized and relevant; never copy secrets into repositories
+or private deployment details into public artifacts.
+
+The owner reported that the daily projection became another task list to ignore. This is product
+feedback, not a demonstrated technical failure: prioritize a useful integrated conversational
+workspace before modernizing the planner. Preserve the baseline as a reference and regression-test
+source. See [planner evolution](backlog.md#planner-policy-review-and-evolution).
+
 ## Recommended Next Action
 
-Begin M0.3 with a collaborative infrastructure inventory.
+Resume M0.3 at architecture and security reconciliation, not infrastructure discovery from scratch.
+Review the proposed reference deployment and confirm current deployment-specific information from
+authorized private infrastructure documentation. Then:
 
-Establish the current capabilities, roles, dependencies, and practical limitations of the available
-deployment environment.
+1. Confirm the service-placement and prototype operating decisions; if a pause is selected, plan a
+   separately authorized reversible shutdown preserving the planner and its recovery information.
+2. Establish authoritative versus derived data ownership, context and connector permissions,
+   restricted processing of external content, and the cross-host inference trust boundary.
+3. Define backup, independent restore and export, failure behavior, and migration considerations;
+   distinguish application recovery from replaceable inference artifacts.
+4. Reconcile the architecture, security model, and milestone criteria before proceeding to M0.4.
 
-Evaluate service placement and trust boundaries before making significant technology commitments.
-
-Reconcile architecture and security documentation as appropriate.
-
-Record unresolved decisions for subsequent technology selection and technical validation.
-
-Preserve existing working services and avoid unauthorized infrastructure changes.
+Do not deploy, stop services, change network configuration, or select unvalidated technology simply
+because the architecture is documented.
 
 ## Open Decisions
 
@@ -160,7 +187,12 @@ Preserve existing working services and avoid unauthorized infrastructure changes
 - Chat component library and streaming integration.
 - Authentication implementation.
 - Automation engine and planner migration approach.
-- Production VM topology and recovery arrangements.
+- Final deployment topology, VM sizing, and recovery arrangements; initial reference placement is
+  documented.
+- Authentication and access enforcement between application and inference hosts, including actual
+  network exposure and restricted processing of external content.
+- Prototype disposition: continue operation or approve a reversible pause.
+- Private deployment documentation ownership and optional workflow integration.
 
 These decisions remain provisional or unresolved. Resolve them during the appropriate subsequent
 development increments rather than prematurely committing to implementation choices.
@@ -204,7 +236,13 @@ The development methodology has not yet been extensively exercised on applicatio
 
 The expanded application has not yet been implemented.
 
-No new production services or migrations have been performed as part of M0.
+The M0.3 infrastructure discussion used owner-reported host, storage, network, and backup details
+and storage-health/utilization screenshots. It established feasible provisional placement, not a
+live infrastructure audit. Earlier repository inspection confirmed the prototype Compose and flow
+artifacts, including scheduled ingestion and projection reconciliation; no runtime execution,
+backup restore, cross-host connectivity, or security validation was performed.
+
+No new production services, migrations, or prototype suspension have been performed as part of M0.
 
 The local working tree and current production deployment have not been independently inspected
 during the development governance review.
