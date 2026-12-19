@@ -128,6 +128,32 @@ probabilistic model behavior.
 
 Avoid requiring elaborate test infrastructure for disposable exploratory prototypes.
 
+Evaluate a risk-adjusted, evidence-based development approach inspired by the
+[dim software factory article](https://www.technologyreview.com/2026/12/11/1152208/why-dim-software-factories-are-the-way-forward/)
+(published 2026-12-11 as Sonar-sponsored content). The aim is to concentrate human attention on
+requirements, architecture, consequential risks, and acceptance decisions instead of exhaustive
+line-by-line inspection of generated implementations.
+
+Before substantial implementation, define behavior, scope, and acceptance criteria with the owner.
+Translate important deterministic behaviors and security invariants into executable positive and
+negative tests where practical. Establish explicit stop conditions: repair routine in-scope check
+failures and rerun checks; stop dependent work and escalate unresolved failures, unexpected contract
+changes, scope or permission violations, and changes to approved behavior or acceptable risk.
+
+Scale the depth of verification and human review to the consequences of failure. Documentation
+corrections and disposable experiments need lighter checks than authentication, permissions,
+migration, external data transmission, or destructive operations. High-impact work may require
+independent validation, isolation, and recovery exercises.
+
+Passing checks are evidence of tested behavior, not proof of correctness. Review test adequacy and
+unverified assumptions; use model-based review for judgment-oriented questions when useful, but do
+not treat agreement between models as independent proof. Preserve the owner's understanding and
+explicit authority over consequential decisions.
+
+Experiment during M0.5 technical validation; evaluate the results at M0.6 before incorporating
+proven practices into the planned implementation, verification, and review workflows. Do not
+reopen M0.1, expand M0.3, or require a complete verification platform before useful implementation.
+
 ### Requirements and verification traceability
 
 Status: Captured
@@ -139,6 +165,16 @@ Use stable requirement identifiers where they provide practical value.
 
 Avoid introducing dedicated requirements-management infrastructure unless demonstrated needs justify
 its maintenance.
+
+Extend the existing human-review briefing when appropriate to report the tested revision, checks
+actually executed, outcomes and failure/repair history, scope and protected-check changes, evidence
+locations or reproducible commands, and unverified behavior or residual risks. Distinguish skipped,
+unavailable, failed, and passed checks. Keep evidence proportionate to the change and avoid
+including personal data, credentials, or sensitive diagnostic output in public artifacts.
+
+Evaluate success by verified useful changes, fewer regressions and repeated repairs, reliable
+security boundaries, and reduced human review effort while retaining meaningful human understanding,
+not by generated code volume.
 
 ### Reusable AI-assisted development methodology
 
@@ -1265,6 +1301,24 @@ release pipelines.
 Favor useful checks that provide meaningful verification without excessive infrastructure or
 maintenance requirements.
 
+Evaluate complementary verification layers:
+
+- Local implementation: fast formatting, linting, type checks, and focused tests.
+- Pre-commit: rapid checks, including the existing Gitleaks hook.
+- CI: reproducible builds, regression, integration, security, dependency, and scope checks in a
+  clean environment; the existing Gitleaks workflow is a starting point.
+- Release validation: isolated migration, recovery, and smoke tests followed by separately
+  human-authorized deployment and appropriate post-deployment health checks.
+
+Prefer repository-owned, locally executable verification commands, with CI orchestrating those same
+commands. Keep the interface portable to alternative Git hosting or CI platforms. Evaluate tooling
+after the application stack is selected: for example Ruff, Pyright, pytest and Hypothesis for
+Python; TypeScript checks, ESLint, Prettier and Vitest for the frontend; Playwright for end-to-end
+tests; and appropriate dependency and container vulnerability scanners. These are candidates, not
+accepted tool selections. Introduce checks incrementally as meaningful code and risks emerge.
+
+Continuous integration checks should not imply authority to merge or deploy.
+
 ### Local AI pair programming
 
 Status: Captured
@@ -1303,6 +1357,18 @@ Do not expand existing development authority without explicit project-owner appr
 
 Use the project's own development collaboration as a potential environment for evaluating earned
 autonomy.
+
+Separate implementation authority from the authority to change approved acceptance tests, security
+invariants, CI gates, and development governance. Permit scoped additions and legitimate test
+maintenance while requiring explicit review of weakened checks or changed expected behavior.
+Initially inspect diffs for unintended changes to verification artifacts. As delegated autonomy
+expands, evaluate independent validation environments and technically enforced restrictions on
+changing protected checks; a model must not be able to make unacceptable behavior appear correct
+by modifying its own gate.
+
+Increase autonomy only for task classes with demonstrated reliability and appropriate isolation,
+verification, auditability, and recoverability. Risk-adjusted human authorization remains necessary
+even when automated verification succeeds.
 
 ### Isolated autonomous coding agents
 
